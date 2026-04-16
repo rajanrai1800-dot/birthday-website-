@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Gallery 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #121212;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 { font-family: 'Pacifico', cursive; color: #ff4b5c; }
+
+    /* The Grid Layout */
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 columns */
+      gap: 15px;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 20px;
+    }
+
+    /* Make the 5th photo span across both columns */
+    .photo-item:nth-child(5) {
+      grid-column: span 2;
+    }
+
+    .photo-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      height: 200px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Message Overlay - Hidden by default */
+    .message-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none; /* Hidden */
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .message-content {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid #ff4b5c;
+      animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      background: #ff4b5c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Our Memories 📸</h1>
+  <p>Click a photo to read the message</p>
+
+  <div class="gallery-container">
+    <div class="photo-item" onclick="showMsg('You make every day brighter! ☀️')">
+      <img src="1000075846jpg" alt="Memory 1">
+    </div>
+    <div class="photo-item" onclick="showMsg('The best friend anyone could ask for. 💖')">
+      <img src="photo2.jpg" alt="Memory 2">
+    </div>
+    <div class="photo-item" onclick="showMsg('To many more adventures together! 🚀')">
+      <img src="src1000075757.jpg" alt="Memory 3">
+    </div>
+    <div class="photo-item" onclick="showMsg('Stay as amazing as you are. ✨')">
+      <img src="photo4.jpg" alt="Memory 4">
+    </div>
+    <div class="photo-item" onclick="showMsg('Happy Birthday! I love you! 🎂')">
+      <img src="IMG-20251023-WA0045.jpg"alt="Memory 5">
+    </div>
+  </div>
+
+  <div id="msgOverlay" class="message-overlay" onclick="closeMsg()">
+    <div class="message-content" onclick="event.stopPropagation()">
+      <h2 id="popupText"></h2>
+      <button class="close-btn" onclick="closeMsg()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function showMsg(text) {
+      document.getElementById('popupText').innerText = text;
+      document.getElementById('msgOverlay').style.display = 'flex';
+    }
+
+    function closeMsg() {
+      document.getElementById('msgOverlay').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
